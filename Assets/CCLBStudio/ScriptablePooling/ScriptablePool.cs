@@ -182,6 +182,18 @@ namespace CCLBStudio.ScriptablePooling
             return casted;
         }
 
+        public T RequestComponent<T>() where T : Component
+        {
+            if (!PrefabHasComponent<T>())
+            {
+                Debug.LogError($"Pool {name} does not contain a component of type {typeof(T).Name} on its prefab.");
+                return null;
+            }
+
+            var go = RequestObjectAsGo();
+            return go.GetComponent<T>();
+        }
+
         public void ReleaseObject(IScriptablePooledObject pooledObject)
         {
             if (!_init)
@@ -208,6 +220,17 @@ namespace CCLBStudio.ScriptablePooling
         {
             _available = _available.Where(kvp => kvp.Key != null && kvp.Value).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
             _inUse = _inUse.Where(kvp => kvp.Key != null && kvp.Value).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+        }
+        
+        private bool PrefabHasComponent<T>() where T : Component
+        {
+            if (!pooledObjectPrefab)
+            {
+                Debug.LogError("Pool object prefab is null !");
+                return false;
+            }
+            
+            return pooledObjectPrefab.TryGetComponent<T>(out _);
         }
 
         #endregion

@@ -1,7 +1,6 @@
-using CCLBStudio.DependencyInjection;
 using UnityEngine;
 
-namespace Services
+namespace CCLBStudio.Service
 {
     public abstract class AppService : ScriptableObject
     {

@@ -1,0 +1,4 @@
+{
+	"name": "CCLBStudio.Loot",
+	"references":[ "GUID:e53c2d99d431f55498c15e479a413bab", "GUID:5d4b8bdae123850429bb2112d4eec148", "GUID:65ee581e40fce9b46bd53e54855a7f50" ]
+}

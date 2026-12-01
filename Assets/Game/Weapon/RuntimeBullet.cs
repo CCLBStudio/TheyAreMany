@@ -62,40 +62,13 @@ public class RuntimeBullet : MonoBehaviour, IScriptablePooledObject, IDamageSour
 
         var hitPoint = other.ClosestPoint(transform.position);
         
-        foreach (var i in interactors)
+        foreach (var target in interactors)
         {
-            DamageContext ctx = ComputeDamageContextForTarget(i);
-            i.ReceiveDamages(ctx, hitPoint);
+            var ctx = DamageHelper.ComputeDamageContext(this, _baseDamage, _ownerStats, target);
+            target.ReceiveDamages(ctx, hitPoint);
         }
         
         Pool.ReleaseObject(this);
-    }
-
-    private DamageContext ComputeDamageContextForTarget(IDamageTarget target)
-    {
-        if (target is IResistanceProvider resProvider)
-        {
-            var res = resProvider.GetResistances(GetDamageType());
-            return new DamageContext(this, Calculator.ComputeDamage(new DamageCalculationContext
-            {
-                BaseDamage = _baseDamage,
-                AttackerPower = _ownerStats.Power.Value,
-                AttackerFlatDamage = _ownerStats.FlatDamage.Value,
-                AttackerFinalDamagePercentage = _ownerStats.FinalDamagePercentage.Value,
-                TargetFlatResistance = res.FlatResistance.Value,
-                TargetPercentageResistance = res.PercentageResistance.Value
-            }));
-        }
-            
-        return new DamageContext(this, Calculator.ComputeDamage(new DamageCalculationContext
-        {
-            BaseDamage = _baseDamage,
-            AttackerPower = _ownerStats.Power.Value,
-            AttackerFlatDamage = _ownerStats.FlatDamage.Value,
-            AttackerFinalDamagePercentage = _ownerStats.FinalDamagePercentage.Value,
-            TargetFlatResistance = 0,
-            TargetPercentageResistance = 0
-        }));
     }
     
     public void Initialize(IRuntimeBulletContext context)

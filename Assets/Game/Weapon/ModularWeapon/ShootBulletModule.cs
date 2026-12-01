@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using CCLBStudio.EventBus;
 using CCLBStudio.ScriptablePooling;
 using CCLBStudio.ScriptableValue;
 using CCLBStudio.Utils;
@@ -98,6 +99,7 @@ namespace Game.ModularWeapon
             bullet.transform.SetPositionAndRotation(weapon.BulletOrigin.position, ComputeSpread(dispersion, shootingDirection));
             
             bullet.Initialize(new RuntimeBulletContext(_baseDamage.GetRandom(), _baseBulletSpeed.Value, _baseLifetime.Value, weapon.Owner.Stats));
+            EvtBus.Raise(new BulletShotEvent());
         }
         
         public override void OnStartShooting()

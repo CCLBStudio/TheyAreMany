@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CCLBStudio.Loot
 {
     [CreateAssetMenu(fileName = "New Loot Table", menuName = "CCLB Studio/Loot/Table")]
-    public partial class LootTable : ScriptableObject
+    public partial class LootTable : ScriptableObject, ILootTable
     {
         public WeightedEntry[] Entries => entries;
         

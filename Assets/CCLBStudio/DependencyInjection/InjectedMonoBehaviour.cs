@@ -44,7 +44,7 @@ namespace CCLBStudio.DependencyInjection
                 return;
             }
             
-            Debug.LogError($"Unable to inject GameObject {name} !");
+            Debug.LogError($"Unable to inject GameObject {name} (component : {GetType().Name}). The component probably does not have any [Inject] field and therefore does not need to derive from InjectedMonoBehaviour.");
         }
     }
 }

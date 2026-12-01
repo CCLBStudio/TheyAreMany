@@ -1,4 +1,4 @@
-namespace Utils
+namespace CCLBStudio.Extensions
 {
     public static class StringExtender
     {

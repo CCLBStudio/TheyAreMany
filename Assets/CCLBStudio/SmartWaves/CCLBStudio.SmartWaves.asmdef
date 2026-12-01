@@ -1,0 +1,22 @@
+{
+    "name": "CCLBStudio.SmartWaves",
+    "rootNamespace": "",
+    "references": [
+        "GUID:4354179d86335554f8b864658e23af57",
+        "GUID:e53c2d99d431f55498c15e479a413bab",
+        "GUID:d72635859c779884899cbc4ff33d5b54",
+        "GUID:56ad48b45d2c2fe44899c0b022a88fd0",
+        "GUID:65ee581e40fce9b46bd53e54855a7f50",
+        "GUID:5d4b8bdae123850429bb2112d4eec148",
+        "GUID:3a3e186a0cf832345905d2f550c7d13f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

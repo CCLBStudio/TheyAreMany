@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Game.GameOver
 {
-    public sealed partial class GameOverManager : MonoBehaviour, IEventListener<PlayerKilled>, IEventListener<ObjectiveDestroyed>
+    public sealed partial class GameOverManager : MonoBehaviour, IEventListener<PlayerKilledEvent>, IEventListener<ObjectiveDestroyed>
     {
         [SerializeField] private List<ScriptableAction> onGameOver;
         
@@ -26,17 +26,17 @@ namespace Game.GameOver
 
         private void OnEnable()
         {
-            EventBus<PlayerKilled>.Subscribe(this);
+            EventBus<PlayerKilledEvent>.Subscribe(this);
             EventBus<ObjectiveDestroyed>.Subscribe(this);
         }
 
         private void OnDisable()
         {
-            EventBus<PlayerKilled>.Unsubscribe(this);
+            EventBus<PlayerKilledEvent>.Unsubscribe(this);
             EventBus<ObjectiveDestroyed>.Unsubscribe(this);
         }
 
-        public void OnEvent(in PlayerKilled evt)
+        public void OnEvent(in PlayerKilledEvent evt)
         {
             _killedPlayers++;
             if (_killedPlayers >= _players.Count)

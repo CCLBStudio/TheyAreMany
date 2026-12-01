@@ -52,7 +52,7 @@ namespace Game.Player.Health
             
             if (CheckDeath())
             {
-                TriggerDeath(damageContext.Source);
+                TriggerDeath(damageContext);
             }
             
             TriggerDamagesTaken(damageContext);
@@ -69,16 +69,17 @@ namespace Game.Player.Health
             return playerHealth.IsZero() && !_isDead;
         }
 
-        private void TriggerDeath(IDamageSource source)
+        private void TriggerDeath(IDamageContext ctx)
         {
             _isDead = true;
-            OnDeath?.Invoke(new DamageContext(source, new ComputedDamage()));
-            EvtBus.Raise(new PlayerKilled(Facade, source));
+            OnDeath?.Invoke(ctx);
+            EvtBus.Raise(new PlayerKilledEvent(Facade, ctx));
         }
         
-        private void TriggerDamagesTaken(IDamageContext damageContext)
+        private void TriggerDamagesTaken(IDamageContext ctx)
         {
-            onDamagesTaken?.Invoke(damageContext, this);
+            onDamagesTaken?.Invoke(ctx, this);
+            EvtBus.Raise(new PlayerDamagedEvent(this, ctx));
         }
 
         #region Editor Methods

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Object = UnityEngine.Object;
-using Random = System.Random;
 
 namespace CCLBStudio.Utils
 {
@@ -36,6 +35,17 @@ namespace CCLBStudio.Utils
                 (list[k], list[n]) = (list[n], list[k]);
             }
         }
+        
+        public static T PickRandom<T>(this IList<T> list)
+        {
+            if (list == null || list.Count == 0)
+            {
+                throw new InvalidOperationException("Cannot pick a random element from an empty or null list.");
+            }
+
+            int index = UnityEngine.Random.Range(0, list.Count);
+            return list[index];
+        }
 
         public static bool TryPeek<T>(this List<T> list, out T result)
         {
@@ -52,6 +62,11 @@ namespace CCLBStudio.Utils
 
             result = list[^1];
             return true;
+        }
+        
+        public static bool IsIndexValid<T>(this IList<T> list, int index)
+        {
+            return list != null && index >= 0 && index < list.Count;
         }
         
         public static bool TryPop<T>(this List<T> list, out T result)

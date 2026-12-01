@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using CCLBStudio.Extensions;
 using UnityEditor;
 using UnityEngine;
-using Utils;
 
 namespace CCLBStudio.StringIds
 {

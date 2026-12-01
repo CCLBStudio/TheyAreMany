@@ -1,4 +1,5 @@
 using System;
+using CCLBStudio.EventBus;
 using Game.Damage;
 using Game.Stats;
 using UnityEngine;
@@ -59,15 +60,16 @@ namespace Game.Enemies
             if (_currentHealth <= 0f)
             {
                 OnDeath?.Invoke(damageContext);
+                EvtBus.Raise(new EnemyKilledEvent(damageContext));
             }
             
             onDamageTaken?.Invoke(damageContext, hitPoint);
+            EvtBus.Raise(new EnemyDamagedEvent(damageContext));
         }
 
         public void Heal(float amount)
         {
             
         }
-
     }
 }

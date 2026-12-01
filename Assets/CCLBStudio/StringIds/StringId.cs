@@ -36,7 +36,7 @@ namespace CCLBStudio.StringIds
         public bool Equals(StringId other) => other is not null && GetType() == other.GetType() && string.Equals(Id, other.Id, StringComparison.Ordinal);
         public override bool Equals(object obj) => obj is StringId other && Equals(other);
         public override int GetHashCode() => HashCode.Combine(GetType(), Id);
-        public static bool operator ==(StringId a, StringId b) => a is null ? b is null : a.Equals(b);
+        public static bool operator ==(StringId a, StringId b) => a?.Equals(b) ?? b is null;
         public static bool operator !=(StringId a, StringId b) => !(a == b);
 
         /// <summary>

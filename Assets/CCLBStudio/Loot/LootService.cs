@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using CCLBStudio.DependencyInjection;
-using Services;
+using CCLBStudio.Service;
 using UnityEngine;
 using Random = System.Random;
 
@@ -19,7 +19,7 @@ namespace CCLBStudio.Loot
 
         private Random _rng;
         private PickerType _currentPickerType;
-        private readonly Dictionary<LootTable, IPicker> _pickers = new();
+        private readonly Dictionary<ILootTable, IPicker> _pickers = new();
 
         public override void Initialize()
         {
@@ -28,15 +28,33 @@ namespace CCLBStudio.Loot
             _currentPickerType = defaultPicker;
         }
 
-        public ILoot Pick(LootTable table)
+        public ILoot Pick(ILootTable table)
         {
-            if (!table)
+            if (table == null)
             {
-                Debug.LogError("LootTable is null.");
+                Debug.LogError("ILootTable is null.");
                 return null;
             }
 
-            return GetPicker(table).Pick(_rng);
+            GetPicker(table, out var picker);
+            return picker.Pick(_rng);
+        }
+        
+        public ILoot RebuildAndPick(ILootTable table)
+        {
+            if (table == null)
+            {
+                Debug.LogError("ILootTable is null.");
+                return null;
+            }
+
+            if(GetPicker(table, out var picker))
+            {
+                return picker.Pick(_rng);
+            }
+            
+            picker.Rebuild(table.Entries);
+            return picker.Pick(_rng);
         }
         
         private void SetCurrentPicker(PickerType pickerType)
@@ -44,14 +62,20 @@ namespace CCLBStudio.Loot
             _currentPickerType = pickerType;
         }
         
-        private IPicker GetPicker(LootTable table)
+        /// <summary>
+        /// Gets the picker for the given loot table. If the picker does not exist, it will be created.
+        /// </summary>
+        /// <param name="table">The table for which the picker is required</param>
+        /// <param name="picker">The picker for the given table</param>
+        /// <returns>True if the picker was rebuilt, false otherwise</returns>
+        private bool GetPicker(ILootTable table, out IPicker picker)
         {
-            if (!_pickers.TryGetValue(table, out var picker))
+            if (!_pickers.TryGetValue(table, out picker))
             {
                 picker = CreatePicker(_currentPickerType);
                 picker.Rebuild(table.Entries);
                 _pickers[table] = picker;
-                return picker;
+                return true;
             }
             
             if(picker.Type != _currentPickerType)
@@ -59,9 +83,10 @@ namespace CCLBStudio.Loot
                 picker = CreatePicker(_currentPickerType);
                 picker.Rebuild(table.Entries);
                 _pickers[table] = picker;
+                return true;
             }
             
-            return picker;
+            return false;
         }
         
         private static IPicker CreatePicker(PickerType pickerType)

@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19a1f8efda601d44b065fc3b7a5ee8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  injectAt: 0
+  injectAt: 2
   targetSelection:
     rid: 1010431812968382706
   references:
@@ -1572,21 +1572,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a461a5421f64f7eae54f48272d4c5aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Loot.SpawnLootOnDeath
-  lootTable:
-    possibleLoot:
-    - rid: 1614631789517602823
-    - rid: 1614631802325696512
-  references:
-    version: 2
-    RefIds:
-    - rid: 1614631789517602823
-      type: {class: Loot, ns: Game.Loot, asm: Assembly-CSharp}
-      data:
-        prefab: {fileID: 8830663670539978141, guid: 88726fb2b81203942b4ce99cc435c6bc, type: 3}
-    - rid: 1614631802325696512
-      type: {class: Loot, ns: Game.Loot, asm: Assembly-CSharp}
-      data:
-        prefab: {fileID: 4944385003066088190, guid: 182be97bb3fa4fc45abd65e3c1d9fe95, type: 3}
+  injectAt: 0
+  lootTable: {fileID: 0}
 --- !u!1 &2902120151172129857
 GameObject:
   m_ObjectHideFlags: 0

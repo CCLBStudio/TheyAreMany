@@ -1,18 +1,15 @@
-using CCLBStudio.DependencyInjection;
 using CCLBStudio.Loot;
 using Game.Damage;
 using UnityEngine;
 
 namespace Game.Loot
 {
-    public class SpawnLootOnDeath : InjectedMonoBehaviour
+    public class SpawnLootOnDeath : MonoBehaviour
     {
         [SerializeField] private LootTable lootTable;
 
-        protected override void Start()
+        private void Start()
         {
-            base.Start();
-            
             if(!TryGetComponent(out IHealth health))
             {
                 Debug.LogError($"IHealth component not found on root {transform.root.name}.");
