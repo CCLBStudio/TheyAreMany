@@ -71,3 +71,12 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 .idea/.idea.TheyAreMany/.idea/workspace.xml
+
+#MoreMontains
+/Assets/Feel/*.unitypackage.meta
+
+#MK
+Assets/MK/*.unitypackage.meta
+
+#Sirenix
+Assets/Plugins/Sirenix/*.unitypackage.meta

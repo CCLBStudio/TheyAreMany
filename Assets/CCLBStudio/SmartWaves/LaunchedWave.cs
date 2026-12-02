@@ -68,7 +68,7 @@ namespace CCLBStudio.SmartWaves
             
             _totalSpawned++;
             _currentEnemySpawnCount++;
-            _timer = _runner.Config.GetSpawnRateForWave(_wave.Index);
+            _timer = 1f / _runner.Config.GetSpawnRateForWave(_wave.Index);
         }
         
         private void ForceComplete()
