@@ -1572,8 +1572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a461a5421f64f7eae54f48272d4c5aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Loot.SpawnLootOnDeath
-  injectAt: 0
-  lootTable: {fileID: 0}
+  rngTable: {fileID: 11400000, guid: bb86be2eb68294345b6a962e78511e2d, type: 2}
 --- !u!1 &2902120151172129857
 GameObject:
   m_ObjectHideFlags: 0

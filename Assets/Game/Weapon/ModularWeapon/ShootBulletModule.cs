@@ -7,6 +7,7 @@ using CCLBStudio.Utils;
 using Game.Stats;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using RangeInt = CCLBStudio.RangeValue.RangeInt;
 
 namespace Game.ModularWeapon
 {

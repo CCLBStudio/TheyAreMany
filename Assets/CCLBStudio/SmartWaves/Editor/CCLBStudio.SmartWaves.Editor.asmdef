@@ -2,7 +2,7 @@
     "name": "CCLBStudio.SmartWaves.Editor",
     "references": [
         "CCLBStudio.SmartWaves",
-        "CCLBStudio.Loot",
+        "CCLBStudio.RNG",
         "CCLBStudio.Service"
     ],
     "includePlatforms": ["Editor"]

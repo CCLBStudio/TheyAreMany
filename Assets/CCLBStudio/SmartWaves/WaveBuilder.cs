@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 using UnityEngine;
 
 namespace CCLBStudio.SmartWaves
@@ -10,12 +10,12 @@ namespace CCLBStudio.SmartWaves
         public int CurrentWaveIndex => _currentWaveIndex;
 
         private int _currentWaveIndex;
-        private readonly LootService _lootService;
+        private readonly RngService _rngService;
         private readonly EnemyLootTable _table = new(new List<WeightedEnemy>());
 
-        public WaveBuilder(LootService lootService)
+        public WaveBuilder(RngService rngService)
         {
-            _lootService = lootService ? lootService : throw new ArgumentNullException(nameof(lootService));
+            _rngService = rngService ? rngService : throw new ArgumentNullException(nameof(rngService));
         }
 
         public ComputedWave BuildNextWave(WaveConfig config)
@@ -86,9 +86,9 @@ namespace CCLBStudio.SmartWaves
                     break;
                 }
 
-                // Reuse the table: LootService keeps a picker cache keyed by table instance.
+                // Reuse the table: RngService keeps a picker cache keyed by table instance.
                 _table.Rebuild(candidates);
-                if (_lootService.RebuildAndPick(_table) is not WeightedEnemy pickedEnemy)
+                if (_rngService.RebuildAndPick(_table) is not WeightedEnemy pickedEnemy)
                 {
                     throw new InvalidOperationException($"Wave {waveIndex}: loot selection returned no enemy.");
                 }

@@ -1,40 +1,43 @@
 using System;
 using Random = UnityEngine.Random;
 
-public interface IRangeValue<out T>
+namespace CCLBStudio.RangeValue
 {
-    T GetRandom();
-}
-
-[Serializable]
-public struct RangeFloat : IRangeValue<float>
-{
-    public float min;
-    public float max;
-
-    public RangeFloat(float min, float max)
+    public interface IRangeValue<out T>
     {
-        this.min = min;
-        this.max = max;
+        T GetRandom();
     }
 
-    public float GetRandom() => Random.Range(min, max);
-}
-
-[Serializable]
-public struct RangeInt : IRangeValue<int>
-{
-    public int min;
-    public int max;
-
-    public RangeInt(int min, int max)
+    [Serializable]
+    public struct RangeFloat : IRangeValue<float>
     {
-        this.min = min;
-        this.max = max;
+        public float min;
+        public float max;
+
+        public RangeFloat(float min, float max)
+        {
+            this.min = min;
+            this.max = max;
+        }
+
+        public float GetRandom() => Random.Range(min, max);
     }
 
-    public readonly int GetRandom() 
+    [Serializable]
+    public struct RangeInt : IRangeValue<int>
     {
-        return Random.Range(min, max + 1); 
+        public int min;
+        public int max;
+
+        public RangeInt(int min, int max)
+        {
+            this.min = min;
+            this.max = max;
+        }
+
+        public readonly int GetRandom() 
+        {
+            return Random.Range(min, max + 1); 
+        }
     }
 }

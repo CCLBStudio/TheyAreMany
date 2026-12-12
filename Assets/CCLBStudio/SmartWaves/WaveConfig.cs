@@ -22,6 +22,7 @@ namespace CCLBStudio.SmartWaves
         [SerializeField] private AnimationCurve spawnRate = AnimationCurve.Linear(0f, 1f, 1f, 1f);
         [SerializeField] private bool randomizeSpawnRate = true;
         [SerializeField][MinMaxSlider(0.5f, 2f, true)] private Vector2 spawnRateRandomizationFactor;
+        [SerializeField] private float maxTimeBetweenWaves = 10f;
         
         
         public void Validate()
@@ -105,6 +106,11 @@ namespace CCLBStudio.SmartWaves
             }
 
             return value;
+        }
+        
+        public float GetTimeBetweenWaves()
+        {
+            return maxTimeBetweenWaves;
         }
         
         #if UNITY_EDITOR

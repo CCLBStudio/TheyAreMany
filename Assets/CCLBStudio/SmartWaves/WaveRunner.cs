@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CCLBStudio.DependencyInjection;
 using CCLBStudio.GlobalUpdater;
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 using UnityEngine;
 
 namespace CCLBStudio.SmartWaves
@@ -13,12 +13,15 @@ namespace CCLBStudio.SmartWaves
         public WaveConfig Config => config;
         
         [SerializeField] private WaveConfig config;
+        [SerializeField] private bool autoLaunchNextWave = true;
         [SerializeField] private Dictionary<EnemyCategoryId, List<Transform>> spawnPoints = new();
         
-        [Inject] private LootService _lootService;
+        [Inject] private RngService _rngService;
         private WaveBuilder _waveBuilder;
         private readonly List<LaunchedWave> _launchedWaves = new();
         private bool _requireLaunchedRefresh;
+        private float _nextWaveTimer;
+        private LaunchedWave _lastLaunchedWave;
 
         protected override void Awake()
         {
@@ -47,9 +50,25 @@ namespace CCLBStudio.SmartWaves
         {
             Validate();
             
-            _waveBuilder ??= new WaveBuilder(_lootService);
+            _waveBuilder ??= new WaveBuilder(_rngService);
             var wave = _waveBuilder.BuildNextWave(config);
             _launchedWaves.Add(new LaunchedWave(this, wave));
+            _lastLaunchedWave = _launchedWaves[^1];
+            _nextWaveTimer = config.GetTimeBetweenWaves();
+        }
+        
+        private void TickNextWaveTimer()
+        {
+            if(!autoLaunchNextWave || _nextWaveTimer <= 0 || _lastLaunchedWave == null || !_lastLaunchedWave.IsCompleted())
+            {
+                return;
+            }
+            
+            _nextWaveTimer -= Time.deltaTime;
+            if (_nextWaveTimer <= 0)
+            {
+                ValidateAndLaunchNext();
+            }
         }
 
         private void Validate()
@@ -72,6 +91,8 @@ namespace CCLBStudio.SmartWaves
 
         public void Tick()
         {
+            TickNextWaveTimer();
+            
             foreach (var launchedWave in _launchedWaves)
             {
                 if(launchedWave.IsCompleted())

@@ -1,4 +1,4 @@
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 using Game.Damage;
 using UnityEngine;
 
@@ -6,7 +6,7 @@ namespace Game.Loot
 {
     public class SpawnLootOnDeath : MonoBehaviour
     {
-        [SerializeField] private LootTable lootTable;
+        [SerializeField] private RngTable rngTable;
 
         private void Start()
         {
@@ -22,20 +22,20 @@ namespace Game.Loot
         
         private void SpawnLoot(IDamageContext damageContext)
         {
-            if(!lootTable)
+            if(!rngTable)
             {
-                Debug.LogError("LootTable is not assigned.");
+                Debug.LogError($"{nameof(RngTable)} is not assigned.");
                 return;
             }
             
-            if(!lootTable.TryGetLoot(out var loot) || loot == null)
+            if(!rngTable.TryGetItem(out var item) || item == null)
             {
                 return;
             }
             
             Vector3 pos = transform.position;
             pos.y = 0f;
-            loot.Spawn(pos, Quaternion.identity);
+            item.Spawn(pos, Quaternion.identity);
         }
     }
 }

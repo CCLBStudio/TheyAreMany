@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef778e96765a445d9bdf584b5ebf37a9, type: 3}
-  m_Name: LootService
-  m_EditorClassIdentifier: Assembly-CSharp::CCLBStudio.Loot.LootService
+  m_Name: RngService
+  m_EditorClassIdentifier: Assembly-CSharp::CCLBStudio.RNG.RngService
   randomSeed: 1
   seed: 12345
   defaultPicker: 0

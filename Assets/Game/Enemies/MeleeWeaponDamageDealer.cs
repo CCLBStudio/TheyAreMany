@@ -2,6 +2,7 @@ using CCLBStudio.Extensions;
 using Game.Damage;
 using Game.Stats;
 using UnityEngine;
+using RangeInt = CCLBStudio.RangeValue.RangeInt;
 
 public class MeleeWeaponDamageDealer : MonoBehaviour, IDamageSource
 {

@@ -13,7 +13,7 @@ genere ; les lignes depliables affichent les profils, quantites, couts, reliquat
 et conflits. Une vague vide est signalee. Relancer apres toute modification des
 assets : les resultats sont un instantane, pas une previsualisation en continu.
 
-La simulation clone la configuration et cree un `LootService` temporaire avec
+La simulation clone la configuration et cree un `RngService` temporaire avec
 une graine fixe. Elle ne modifie pas les services du jeu ni `UnityEngine.Random`.
 La meme configuration, la meme graine et le meme picker produisent les memes
 resultats si les regles sont deterministes et sans effet de bord. Les profils
@@ -21,7 +21,7 @@ references restent partages : les regles ne doivent modifier aucun asset.
 
 ## Generation
 
-- Initialiser le `LootService` avant de le passer a `new WaveBuilder(service)`.
+- Initialiser le `RngService` avant de le passer a `new WaveBuilder(service)`.
   Chaque builder commence a la vague 1 ; `CurrentWaveIndex` avance seulement
   apres une generation reussie. Une nouvelle instance recommence la sequence.
   Garder la meme configuration pour toute la sequence.

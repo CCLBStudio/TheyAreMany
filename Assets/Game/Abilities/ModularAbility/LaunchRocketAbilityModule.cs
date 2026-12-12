@@ -3,6 +3,7 @@ using System.Linq;
 using CCLBStudio.ScriptablePooling;
 using PrimeTween;
 using UnityEngine;
+using RangeInt = CCLBStudio.RangeValue.RangeInt;
 
 namespace Game.ModularAbility
 {

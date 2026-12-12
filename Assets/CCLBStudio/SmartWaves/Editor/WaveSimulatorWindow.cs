@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 using UnityEditor;
 using UnityEngine;
 
@@ -81,7 +81,7 @@ namespace CCLBStudio.SmartWaves.Editor
             }
 
             EditorGUILayout.HelpBox(
-                "Generates every wave using WaveBuilder, without spawning enemies or modifying the LootService asset. " +
+                "Generates every wave using WaveBuilder, without spawning enemies or modifying the RngService asset. " +
                 "The same config, seed and picker reproduce the same results. Re-run after editing the config.",
                 MessageType.Info);
 
@@ -151,13 +151,13 @@ namespace CCLBStudio.SmartWaves.Editor
         internal static List<ComputedWave> RunSimulation(WaveConfig source, int simulationSeed, PickerType pickerType,
             bool showProgress = true)
         {
-            LootService service = null;
+            RngService service = null;
             WaveConfig simulationConfig = null;
             try
             {
                 simulationConfig = Instantiate(source);
                 simulationConfig.hideFlags = HideFlags.HideAndDontSave;
-                service = CreateInstance<LootService>();
+                service = CreateInstance<RngService>();
                 service.hideFlags = HideFlags.HideAndDontSave;
                 // Seed the isolated service without consuming UnityEngine.Random.
                 var settings = new SerializedObject(service);

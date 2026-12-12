@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 
 namespace CCLBStudio.SmartWaves
 {
-    public class EnemyLootTable : ILootTable
+    public class EnemyLootTable : IRngTable
     {
         public WeightedEntry[] Entries { get; private set; }
         
@@ -17,7 +17,7 @@ namespace CCLBStudio.SmartWaves
         {
             Entries = weightedEnemies.Select(e => new WeightedEntry
             {
-                loot = e,
+                item = e,
                 weight = e.Weight
             }).ToArray();
         }

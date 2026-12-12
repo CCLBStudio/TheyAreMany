@@ -1,9 +1,9 @@
-using CCLBStudio.Loot;
+using CCLBStudio.RNG;
 using UnityEngine;
 
 namespace CCLBStudio.SmartWaves
 {
-    public class WeightedEnemy : ILoot
+    public class WeightedEnemy : IRngItem
     {
         public EnemyProfile Profile { get; private set; }
         public float Weight { get; private set; }

@@ -1,5 +1,7 @@
+using CCLBStudio.RangeValue;
 using UnityEditor;
 using UnityEngine;
+using RangeInt = CCLBStudio.RangeValue.RangeInt;
 
 [CustomPropertyDrawer(typeof(RangeFloat))]
 [CustomPropertyDrawer(typeof(RangeInt))]
