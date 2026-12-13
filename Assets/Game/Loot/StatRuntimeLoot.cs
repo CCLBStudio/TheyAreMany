@@ -19,7 +19,7 @@ namespace Game.Loot
             ProjectileSpeed,
             Prismatic
         }
-        
+
         protected override void Consume(ICharacterStats component)
         {
             switch (lootStatType)

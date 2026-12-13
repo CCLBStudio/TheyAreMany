@@ -8937,10 +8937,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CCLBStudio.DependencyInjection.SceneInjector
   bakedInjectables:
-  - {fileID: 1754276957}
   - {fileID: 141840966}
   - {fileID: 1731955671}
   - {fileID: 1825978367}
+  - {fileID: 1754276957}
 --- !u!4 &218949247
 Transform:
   m_ObjectHideFlags: 0

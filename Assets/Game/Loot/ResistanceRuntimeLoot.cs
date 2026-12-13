@@ -9,7 +9,7 @@ namespace Game.Loot
         [SerializeField] private DamageType resistanceType;
         [SerializeField][Min(0)] private int flatAmount = 1;
         [SerializeField][Min(0)] private int percentageAmount = 1;
-        
+
         protected override void Consume(ICharacterStats component)
         {
             var res = component.GetResistances(resistanceType);

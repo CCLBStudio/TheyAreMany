@@ -23,10 +23,10 @@ namespace Game.Transition
             switch (transitionType)
             {
                 case TransitionType.FadeIn:
-                    _transitionService.FadeIn(transitionId);
+                    _ = _transitionService.FadeIn(transitionId);
                     break;
                 case TransitionType.FadeOut:
-                    _transitionService.FadeOut(transitionId);
+                    _ = _transitionService.FadeOut(transitionId);
                     break;
             }
         }
